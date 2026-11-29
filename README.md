@@ -194,7 +194,7 @@ Arunika Waluya/
 ├── index.php                  # Halaman utama (dashboard IGD)
 ├── login.php                  # Halaman login dokter
 ├── logout.php                 # Hapus session, balik ke login
-├── .env                       # API_KEY_GROQ (jangan di-commit)
+├── .env.example               # Contoh isi API key, copy jadi .env
 ├── package.json               # Dependency npm (sweetalert2)
 ├── package-lock.json
 │
@@ -252,7 +252,13 @@ Arunika Waluya/
 
    Key bisa didapat dari console.groq.com. Tanpa key, aplikasi tetap jalan tapi analisis AI akan gagal dan memakai fallback (`AI gagal menganalisis.` / `Ikuti SOP medis.`).
 6. **Buka** `http://arunika-waluya.test` atau `http://localhost/Arunika%20Waluya/`.
-7. **Login** pakai akun dari seed database: nama `Fauzan`, password `arunika_waluya`. (Ganti sebelum dipakai di luar demo.)
+7. **Login** pakai akun demo: username **`demo`**, password **`demo`**. Akun seed lain (`Fauzan`) juga memakai password yang sama.
+
+   Password tersimpan sebagai hash SHA-256, jadi kalau mau mengganti, hitung hash-nya dulu:
+
+   ```sql
+   UPDATE account SET password = SHA2('password_baru', 256) WHERE name = 'demo';
+   ```
 
 > Aplikasi butuh koneksi internet karena Tailwind, Chart.js, SweetAlert2, html2pdf, dan Groq API dimuat dari CDN/online.
 
@@ -333,7 +339,8 @@ Pasien datang
 
 Ini proyek pembelajaran, jadi ada beberapa hal yang **belum** production-ready:
 
-- API key disimpan di `.env` dan dibaca lewat `parse_ini_file()`; pastikan `.env` tidak ikut ter-upload ke repo publik.
+- API key disimpan di `.env` dan dibaca lewat `parse_ini_file()`; `.env` sudah masuk `.gitignore`, dan yang ikut ke repo hanya `.env.example` berisi placeholder.
+- Password akun disimpan sebagai SHA-256 tanpa salt. Untuk produksi sebaiknya pakai `password_hash()` / `password_verify()`.
 - Belum ada rate limit / penanganan kuota untuk pemanggilan AI.
 - Data pasien di database adalah data uji, bukan data pasien sungguhan.
 - Simulasi TTV adalah data buatan untuk demo, bukan pembacaan alat medis.
@@ -341,5 +348,3 @@ Ini proyek pembelajaran, jadi ada beberapa hal yang **belum** production-ready:
 ---
 
 © 2026 Arunika Waluya — Fauzan Hafizh Firdaus, XI RPL B, SMKN 1 Cimahi.
-
-`PW = arunika_waluya`

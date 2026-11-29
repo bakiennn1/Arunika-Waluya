@@ -25,11 +25,12 @@ CREATE TABLE IF NOT EXISTS `account` (
   `name` varchar(255) NOT NULL,
   `password` char(64) NOT NULL,
   PRIMARY KEY (`id_account`)
-) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 -- Dumping data for table arunika_waluya.account: ~1 rows (approximately)
 INSERT INTO `account` (`id_account`, `name`, `password`) VALUES
-	(1, 'Fauzan', '85b7c2579b55141551dec863f7d0cc22ee6afa706f86b387fb4c124e92b1f50b');
+	(1, 'Fauzan', '2a97516c354b68848cdbd8f54a226a0a55b21ed138e207ad6c5cbb9c00aa5aea'),
+	(2, 'demo', '2a97516c354b68848cdbd8f54a226a0a55b21ed138e207ad6c5cbb9c00aa5aea');
 
 -- Dumping structure for table arunika_waluya.examination
 CREATE TABLE IF NOT EXISTS `examination` (
