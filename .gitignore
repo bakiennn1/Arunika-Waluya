@@ -1,0 +1,26 @@
+# Environment & secret
+.env
+.env.*
+!.env.example
+
+# Dependency
+node_modules/
+vendor/
+
+# Editor & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Log, cache, temp
+*.log
+*.tmp
+.cache/
+*.bak
+
+# Arsip (jangan ikut ke repo)
+*.zip
+*.rar
+*.7z
